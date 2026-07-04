@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ السيرة الذاتية الاحترافي</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { display: flex; max-width: 1000px; margin: auto; background: #fff; padding: 30px; box-shadow: 0 0 20px rgba(0,0,0,0.1); border-radius: 8px; }
+        .form-section { flex: 1; padding-left: 20px; border-left: 1px solid #eee; }
+        .cv-preview { flex: 1; padding-right: 20px; }
+       
+        h2, h3 { color: #333; margin-top: 20px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 15px; padding: 10px 20px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; transition: background 0.3s; }
+        button:hover { background-color: #0056b3; }
+       
+        .section-preview { margin-bottom: 20px; }
+        .section-preview h3 { border-bottom: 2px solid #007BFF; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- قسم المدخلات -->
+    <div class="form-section">
+        <h2>بيانات السيرة الذاتية</h2>
+        <label>الاسم الكامل:</label>
+        <input type="text" id="name">
+        <label>المسمى الوظيفي:</label>
+        <input type="text" id="title">
+        <label>البريد الإلكتروني:</label>
+        <input type="email" id="email">
+        <label>رقم الهاتف:</label>
+        <input type="tel" id="phone">
+        <label>الملخص المهني:</label>
+        <textarea id="summary" rows="3"></textarea>
+
+        <h3>الخبرات المهنية</h3>
+        <div id="exp-container">
+            <div class="exp-item"><input type="text" class="exp" placeholder="اسم الشركة والمسمى الوظيفي"></div>
+        </div>
+        <button type="button" onclick="addField('exp-container', 'exp')">إضافة خبرة أخرى</button>
+
+        <h3>التعليم</h3>
+        <div id="edu-container">
+            <div class="edu-item"><input type="text" class="edu" placeholder="المؤهل التعليمي والسنة"></div>
+        </div>
+        <button type="button" onclick="addField('edu-container', 'edu')">إضافة تعليم آخر</button>
+
+        <button style="background-color: #28a745;" onclick="generateCV()">تحديث المعاينة</button>
+        <button style="background-color: #6c757d;" onclick="window.print()">حفظ كـ PDF</button>
+    </div>
+
+    <!-- قسم المعاينة -->
+    <div class="cv-preview">
+        <h1 id="out-name">الاسم الكامل</h1>
+        <p id="out-title" style="font-weight: bold; color: #555;">المسمى الوظيفي</p>
+        <p id="out-contact" style="color: #777;"></p>
+       
+        <div class="section-preview">
+            <h3>الملخص المهني</h3>
+            <p id="out-summary"></p>
+        </div>
+       
+        <div class="section-preview">
+            <h3>الخبرات المهنية</h3>
+            <ul id="out-exp"></ul>
+        </div>
+       
+        <div class="section-preview">
+            <h3>التعليم</h3>
+            <ul id="out-edu"></ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function addField(containerId, className) {
+        const container = document.getElementById(containerId);
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = className;
+        input.placeholder = "إضافة تفاصيل...";
+        input.style.marginTop = "5px";
+        container.appendChild(input);
+    }
+
+    function generateCV() {
+        document.getElementById('out-name').innerText = document.getElementById('name').value;
+        document.getElementById('out-title').innerText = document.getElementById('title').value;
+        document.getElementById('out-contact').innerText = document.getElementById('email').value + " | " + document.getElementById('phone').value;
+        document.getElementById('out-summary').innerText = document.getElementById('summary').value;
+
+        const exps = document.querySelectorAll('.exp');
+        const expList = document.getElementById('out-exp');
+        expList.innerHTML = '';
+        exps.forEach(e => { if(e.value) expList.innerHTML += `<li>${e.value}</li>` });
+
+        const edus = document.querySelectorAll('.edu');
+        const eduList = document.getElementById('out-edu');
+        eduList.innerHTML = '';
+        edus.forEach(e => { if(e.value) eduList.innerHTML += `<li>${e.value}</li>` });
+    }
+</script>
+
+</body>
+</html>
